@@ -6,7 +6,7 @@ window.TITI_I18N = {
 en: {
   /* accueil */
   "De belles histoires à écouter et à regarder": "Lovely stories to listen to and look at",
-  "Mode jour ou nuit": "Day or night mode", "Passer en mode jour": "Switch to day mode", "Passer en mode nuit": "Switch to night mode",
+  "Mode jour ou nuit": "Day or night mode", "Passer en mode jour": "Switch to day mode", "Passer en mode nuit": "Switch to night mode", "Mode liseuse (encre électronique)": "E-reader mode (e-ink)", "Quitter le mode liseuse": "Leave e-reader mode",
   "Âge de l'enfant": "Child's age", "bientôt": "soon",
   "Lucioles": "Fireflies", "Étoiles": "Stars", "Comètes": "Comets", "Galaxies": "Galaxies",
   "1-3 ans": "ages 1-3", "3-6 ans": "ages 3-6", "6-8 ans": "ages 6-8", "8-10 ans": "ages 8-10",
@@ -107,7 +107,7 @@ en: {
 ar: {
   /* accueil */
   "De belles histoires à écouter et à regarder": "قصص جميلة للاستماع والمشاهدة",
-  "Mode jour ou nuit": "وضع النهار أو الليل", "Passer en mode jour": "الانتقال إلى وضع النهار", "Passer en mode nuit": "الانتقال إلى وضع الليل",
+  "Mode jour ou nuit": "وضع النهار أو الليل", "Passer en mode jour": "الانتقال إلى وضع النهار", "Passer en mode nuit": "الانتقال إلى وضع الليل", "Mode liseuse (encre électronique)": "وضع القارئ الإلكتروني (الحبر الإلكتروني)", "Quitter le mode liseuse": "الخروج من وضع القارئ الإلكتروني",
   "Âge de l'enfant": "عمر الطفل", "bientôt": "قريبا",
   "Lucioles": "اليراعات", "Étoiles": "النجوم", "Comètes": "المذنبات", "Galaxies": "المجرات",
   "1-3 ans": "1-3 سنوات", "3-6 ans": "3-6 سنوات", "6-8 ans": "6-8 سنوات", "8-10 ans": "8-10 سنوات",

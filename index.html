@@ -265,11 +265,54 @@
     .book{padding:12px 12px 16px;border-radius:22px;} .ptext{font-size:1.24rem;padding:14px 4px 2px;}
     .controls{gap:8px;} .btn{padding:11px 17px;}
   }
+
+  /* ===== MODE LISEUSE (encre électronique : Bigme, Boox, Kobo…) =====
+     Noir sur blanc, sans dégradé, ombre ni animation (l'encre laisse des traînées et rafraîchit lentement),
+     texte plus gros et plus gras, la page tient sur l'écran, on tourne en touchant le texte ou en glissant. */
+  :root[data-liseuse]{ --bg1:#fff; --bg2:#fff; --bg3:#fff; --halo1:#fff; --halo2:#fff;
+    --ink:#000; --ink2:#222; --gold:#000; --gold-d:#000; --pur:#000; --pur-d:#000; --go:#000; --go-d:#000;
+    --paper:#fff; --paper-ink:#000; --paper-ink2:#222; --paper-line:#000;
+    --card:#fff; --card-bd:#000; --hi:#fff; --hi-ink:#000; --sh-sm:none; --sh:none; --sh-lg:none; }
+  :root[data-liseuse] html,:root[data-liseuse]{background:#fff!important;}
+  :root[data-liseuse] *,:root[data-liseuse] *::before,:root[data-liseuse] *::after{animation:none!important;transition:none!important;text-shadow:none!important;scroll-behavior:auto!important;}
+  :root[data-liseuse] .stars,:root[data-liseuse] #soirVoile{display:none!important;}
+  :root[data-liseuse] body{font-weight:700;color:#000;}
+  :root[data-liseuse] .card,:root[data-liseuse] .back,:root[data-liseuse] .btn,:root[data-liseuse] .arrow,:root[data-liseuse] .modebtn,:root[data-liseuse] .liseusebtn{background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important;filter:none!important;}
+  :root[data-liseuse] .btn.play{background:#000!important;color:#fff!important;}
+  :root[data-liseuse] .card:active{transform:none;}
+  :root[data-liseuse] .card .icon svg{filter:none;}
+  :root[data-liseuse] .book{box-shadow:none;border:2px solid #000;border-radius:14px;padding:10px 10px 12px;}
+  :root[data-liseuse] .frame{box-shadow:none;border:2px solid #000;border-radius:10px;max-height:30vh;background:#fff;}
+  :root[data-liseuse] .frame img{filter:contrast(1.12) saturate(1.35);}   /* l'encre couleur (Kaleido) affadit les teintes */
+  :root[data-liseuse] .title{font-size:1.1rem;margin:0 0 4px;color:#000;}
+  :root[data-liseuse] .catlang{margin-bottom:6px;}
+  :root[data-liseuse] .ptext{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.45;font-weight:800;color:#000;padding:12px 4px 2px;min-height:0;cursor:pointer;user-select:none;-webkit-user-select:none;}
+  :root[data-liseuse] .word{border-radius:0;padding:0 1px;}
+  :root[data-liseuse] .word.on{background:none;color:#000;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px;}
+  :root[data-liseuse] .arrow{width:60px;height:60px;font-size:1.5rem;}
+  :root[data-liseuse] .arrow:disabled{opacity:.25;}
+  :root[data-liseuse] .dots i{background:#fff!important;border:2px solid #000;}
+  :root[data-liseuse] .dots i.on,:root[data-liseuse] .dots i.done{background:#000!important;}
+  :root[data-liseuse] .counter{color:#000;font-size:1.05rem;}
+  :root[data-liseuse] details.settings{border-top:2px solid #000;}
+  :root[data-liseuse] .fin h3{color:#000;}
+  :root[data-liseuse] .fin p{color:#222;}
+  .liseusebtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(64px + env(safe-area-inset-right));z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--card-bd);background:var(--card);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+  .liseusebtn svg{width:24px;height:24px;}
+  body.plein .liseusebtn,body.coucher .liseusebtn,body.livre .liseusebtn{display:none;}
+  :root[data-liseuse] .groupes button.on,:root[data-liseuse] .deux button.on,:root[data-liseuse] .catlang button.on{background:#000!important;color:#fff!important;border-color:#000!important;}
+  :root[data-liseuse] .groupes button.on *,:root[data-liseuse] .deux button.on *{color:#fff!important;}
+  :root[data-liseuse] .catlang button{color:#000;border-color:#000;}
+  :root[data-liseuse] .season,:root[data-liseuse] .vedette{background:#fff!important;border:2px solid #000!important;box-shadow:none!important;}
+  :root[data-liseuse] h1{color:#000;}
+  :root[data-liseuse] .side .controls{box-shadow:none!important;border-top:2px solid #000;border-radius:0;}
+  @media (max-width:859px){ :root[data-liseuse] .spread{gap:0;} }
 </style>
 </head>
 <body>
 <div class="stars" id="stars"></div>
 <button class="modebtn" id="modeBtn" aria-label="Mode jour ou nuit" data-ta></button>
+<button class="liseusebtn" id="liseuseBtn" aria-label="Mode liseuse (encre électronique)" data-ta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 7h7M8.5 10.5h7M8.5 14h4.5"/></svg></button>
 <header>
   <h1>Titistoire</h1>
   <p class="sub" id="sub" data-t>De belles histoires à écouter et à regarder</p>
@@ -449,7 +492,7 @@
   <img id="carteImg" alt="La carte du capitaine" style="display:block;width:100%;max-width:1200px;margin:0 auto">
   <button id="carteFermer" class="btn sec" style="position:fixed;top:12px;right:12px" data-t>Fermer</button>
 </div>
-<script src="i18n.js?v=1"></script>      <!-- langue de l'interface : table des traductions (anglais, arabe) et t() -->
+<script src="i18n.js?v=2"></script>      <!-- langue de l'interface : table des traductions (anglais, arabe) et t() -->
 <script src="stories.js?v=2"></script>
 <script src="cometes/recueil.js?v=1"></script>
 <script src="galaxies/recueil.js?v=1"></script>
@@ -532,6 +575,15 @@ const ICON_MOON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A
 function modeChoisi(){ if(SOIR.actif) return 'nuit';      // histoire du soir : toujours la nuit, sans toucher au choix mémorisé
   let m=''; try{m=localStorage.getItem('titi_mode')||'';}catch(e){} if(m==='jour'||m==='nuit') return m;
   const h=new Date().getHours(); return (h>=18||h<7)?'nuit':'jour'; }
+/* Mode liseuse (encre électronique) : choisi à la main (bouton, ?liseuse=1 / ?liseuse=0), sinon proposé d'office
+   quand le navigateur se déclare sur une liseuse (Bigme, Boox, Kobo, PocketBook, Kindle, Meebook, HiBreak). */
+function liseuse(){ let v=''; try{v=localStorage.getItem('titi_liseuse')||'';}catch(e){}
+  if(v==='1') return true; if(v==='0') return false;
+  return /bigme|hibreak|boox|onyx|kobo|pocketbook|kindle|meebook|inkpalm|hisense a\d/i.test(navigator.userAgent||''); }
+(function(){ const q=new URLSearchParams(location.search).get('liseuse'); if(q==='1'||q==='0'){ try{localStorage.setItem('titi_liseuse',q);}catch(e){} } })();
+function appliquerLiseuse(){ const on=liseuse(), r=document.documentElement; if(on) r.dataset.liseuse='1'; else delete r.dataset.liseuse;
+  const b=document.getElementById('liseuseBtn'); if(b){ b.setAttribute('aria-pressed',on?'true':'false'); b.title=t(on?'Quitter le mode liseuse':'Mode liseuse (encre électronique)'); } }
+appliquerLiseuse();
 function decor(){
   const mode=modeChoisi(), R=Math.random; document.documentElement.dataset.mode=mode;
   if(SAISON) document.documentElement.dataset.saison=SAISON;
@@ -540,11 +592,13 @@ function decor(){
   else for(let i=0;i<6;i++) h+=`<b class="drift" style="left:${(i*17+R()*8-6).toFixed(0)}%;top:${(3+R()*80).toFixed(0)}%;font-size:${(54+R()*64).toFixed(0)}px;animation-duration:${(14+R()*14).toFixed(0)}s;animation-delay:-${(R()*20).toFixed(0)}s">☁</b>`;
   if(SAISON){ const [glyph,anim,n]=SAISONS[SAISON].deco;
     if(anim!=='tw') for(let i=0;i<n;i++) h+=`<b class="${anim}" style="left:${(R()*100).toFixed(1)}%;font-size:${(8+R()*10).toFixed(0)}px;animation-duration:${(9+R()*10).toFixed(1)}s;animation-delay:-${(R()*18).toFixed(1)}s">${glyph}</b>`; }
+  if(liseuse()) h='';
   $('stars').innerHTML=h;
-  document.querySelector('meta[name=theme-color]').content=mode==='nuit'?'#2d2570':'#9fd4fa';
+  document.querySelector('meta[name=theme-color]').content=liseuse()?'#ffffff':(mode==='nuit'?'#2d2570':'#9fd4fa');
   const b=$('modeBtn'); b.innerHTML=mode==='nuit'?ICON_SUN:ICON_MOON; b.title=t(mode==='nuit'?'Passer en mode jour':'Passer en mode nuit');
 }
 $('modeBtn').addEventListener('click',()=>{ try{localStorage.setItem('titi_mode',modeChoisi()==='nuit'?'jour':'nuit');}catch(e){} decor();  if(typeof pousserPrefs==='function') pousserPrefs(); });
+$('liseuseBtn').addEventListener('click',()=>{ try{localStorage.setItem('titi_liseuse',liseuse()?'0':'1');}catch(e){} appliquerLiseuse(); decor(); });
 decor();
 
 /* ===== histoires écoutées (petite coche sur les vignettes) ===== */
@@ -844,7 +898,7 @@ function setWord(i){ if(i>=0&&i<wordSpans.length&&wordSpans[i].el&&wordSpans[i].
 /* changement de page : si l'illustration change aussi (nouveau tableau), on « tourne » */
 function turnTo(i,cb){ if(i<0||i>=book.pages.length){cb&&cb();return;}
   const flip=!book.sc||sceneOf(i)!==sceneOf(cur)||!!(book.im&&book.im[sceneOf(i)-1])||!!(book.imgs&&book.imgs[i]!==book.imgs[cur]);   // l'image change aussi à l'intérieur du tableau
-  if(!flip){ renderPage(i); cb&&cb(); return; }
+  if(!flip||liseuse()){ renderPage(i); cb&&cb(); return; }
   frame.classList.remove('turning'); void frame.offsetWidth; frame.classList.add('turning');
   setTimeout(()=>renderPage(i),260); setTimeout(()=>{ frame.classList.remove('turning'); cb&&cb(); },560); }
 
@@ -1032,6 +1086,16 @@ $('rate').addEventListener('input',()=>{ player.playbackRate=rate(); });
 function jump(i){ if(i<0||i>=book.pages.length) return; const was=auto; stopAudio(); turnTo(i,()=>{ if(was){ auto=true; setPlay(true); startAt(i); } }); }
 $('prevBtn').addEventListener('click',()=>jump(cur-1));
 $('nextBtn').addEventListener('click',()=>jump(cur+1));
+/* Liseuse : toucher la moitié droite du texte = page suivante, la gauche = précédente (inversé en arabe) ; glisser aussi. */
+(function(){ const el=$('ptext'); let x0=null,y0=0;
+  el.addEventListener('pointerdown',e=>{ x0=e.clientX; y0=e.clientY; });
+  el.addEventListener('pointerup',e=>{ if(!liseuse()||x0===null||!book) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    const rtl=el.dir==='rtl'; let pas=0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) pas=dx<0?1:-1;                       // glisser vers la gauche = suivante
+    else if(Math.abs(dx)<12&&Math.abs(dy)<12){ const r=el.getBoundingClientRect(); pas=(e.clientX-r.left)>r.width/2?1:-1; }
+    if(!pas) return; if(rtl) pas=-pas;
+    const i=cur+pas; if(i>=0&&i<book.pages.length) jump(i); });
+})();
 $('replayBtn').addEventListener('click',()=>{ stopAudio(); shownKey=''; renderPage(0); auto=true; setPlay(true); startAt(0); });
 function home(){ stopAudio(); resetPlay(); book=null; renderHome(); goto('s0'); }
 $('saveBtn').addEventListener('click',saveCurrent);
