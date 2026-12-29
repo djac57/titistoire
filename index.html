@@ -283,7 +283,11 @@
   :root[data-liseuse] .card .icon svg{filter:none;}
   :root[data-liseuse] .book{box-shadow:none;border:2px solid #000;border-radius:14px;padding:10px 10px 12px;}
   :root[data-liseuse] .frame{box-shadow:none;border:2px solid #000;border-radius:10px;max-height:30vh;background:#fff;}
-  :root[data-liseuse] .frame img{filter:contrast(1.12) saturate(1.35);}   /* l'encre couleur (Kaleido) affadit les teintes */
+  /* image nette : pas de filtre ni de transformation (ils font rasteriser l'image en basse définition), rendu « net » */
+  :root[data-liseuse] .frame img{filter:none!important;transform:none!important;will-change:auto;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;}
+  :root[data-liseuse] #pleinBtn{display:none!important;}
+  :root[data-liseuse] details.settings>summary{font-size:1.1rem;}
+  :root[data-liseuse] #rate{width:150px;height:28px;accent-color:#000;}
   :root[data-liseuse] .title{font-size:1.1rem;margin:0 0 4px;color:#000;}
   :root[data-liseuse] .catlang{margin-bottom:6px;}
   :root[data-liseuse] .ptext{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.45;font-weight:800;color:#000;padding:12px 4px 2px;min-height:0;cursor:pointer;user-select:none;-webkit-user-select:none;}
@@ -467,7 +471,7 @@
       <details class="settings">
         <summary data-t>Réglages</summary>
         <div class="setrow">
-          <span><span data-t>lent</span> <input type="range" id="rate" min="0.8" max="1.15" step="0.05" value="1"> <span data-t>vite</span></span>
+          <span><span data-t>lent</span> <input type="range" id="rate" min="0.6" max="1.15" step="0.05" value="1"> <span data-t>vite</span></span>
           <span id="voiceWrap"><span data-t>voix</span> <select id="voiceSel"></select></span>
         </div>
         <p id="voixNote" style="margin:8px 0 0;font-size:.85rem;font-weight:600"></p>
@@ -581,7 +585,7 @@ function liseuse(){ let v=''; try{v=localStorage.getItem('titi_liseuse')||'';}ca
   if(v==='1') return true; if(v==='0') return false;
   return /bigme|hibreak|boox|onyx|kobo|pocketbook|kindle|meebook|inkpalm|hisense a\d/i.test(navigator.userAgent||''); }
 (function(){ const q=new URLSearchParams(location.search).get('liseuse'); if(q==='1'||q==='0'){ try{localStorage.setItem('titi_liseuse',q);}catch(e){} } })();
-function appliquerLiseuse(){ const on=liseuse(), r=document.documentElement; if(on) r.dataset.liseuse='1'; else delete r.dataset.liseuse;
+function appliquerLiseuse(){ const on=liseuse(), r=document.documentElement; if(on) r.dataset.liseuse='1'; else delete r.dataset.liseuse; const st=document.querySelector('details.settings'); if(st&&on) st.open=true;
   const b=document.getElementById('liseuseBtn'); if(b){ b.setAttribute('aria-pressed',on?'true':'false'); b.title=t(on?'Quitter le mode liseuse':'Mode liseuse (encre électronique)'); } }
 appliquerLiseuse();
 function decor(){
@@ -751,7 +755,7 @@ $('libreCompte').addEventListener('click',()=>{ apresCompte='sFree'; ouvrirCompt
 
 /* ===== PLEIN ÉCRAN (lecteur) : là où le navigateur le permet (pas sur iPhone, où l'appli installée est déjà en plein écran) ===== */
 (function(){ const el=document.documentElement, entrer=el.requestFullscreen||el.webkitRequestFullscreen, sortir=document.exitFullscreen||document.webkitExitFullscreen;
-  if(!entrer||!sortir) return; const b=$('pleinBtn'); b.hidden=false;
+  if(!entrer||!sortir) return; const b=$('pleinBtn'); b.hidden=false;      /* masqué en mode liseuse (CSS) : le plein écran fait planter le navigateur des liseuses Bigme */
   const actif=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
   const maj=()=>{ document.body.classList.toggle('plein',actif()); $('pleinLab').textContent=t(actif()?'Quitter le plein écran':'Plein écran'); }; window.majPlein=maj;
   b.addEventListener('click',()=>{ try{ const r=actif()?sortir.call(document):entrer.call(el); if(r&&r.catch) r.catch(()=>{}); }catch(e){} });
@@ -965,7 +969,7 @@ function showEnd(){ ended=true; markHeard(book.id); clearHi(); if(SOIR.actif) so
 let auto=false, rafId=0, usingFallback=false, playToken=0, exactStarts=null, trackSc=0;
 const player=new Audio(); player.preload="auto";   // UN SEUL élément audio réutilisé (indispensable iOS/Safari)
 function rate(){ return parseFloat($('rate').value)||1; }
-try{ const v=parseFloat(localStorage.getItem('titi_vitesse')); if(v>=0.8&&v<=1.15) $('rate').value=v; }catch(e){}
+try{ const v=parseFloat(localStorage.getItem('titi_vitesse')); if(v>=0.6&&v<=1.15) $('rate').value=v; else if(liseuse()) $('rate').value=0.85; }catch(e){}   // liseuse : un peu plus lent par défaut
 $('rate').addEventListener('change',()=>{ try{localStorage.setItem('titi_vitesse',$('rate').value);}catch(e){} if(typeof pousserPrefs==='function') pousserPrefs(); });
 function setPlay(on){ const b=$('playBtn'); b.textContent=t(on?'❚❚ Pause':'▶ Écouter'); b.classList.toggle('pause',on); }
 function resetPlay(){ auto=false; setPlay(false); }
