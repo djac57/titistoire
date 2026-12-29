@@ -269,13 +269,18 @@
   /* ===== MODE LISEUSE (encre électronique couleur : Bigme HiBreak, Boox, Kobo…) =====
      Couleurs conservées (écran Kaleido), mais aplats francs : pas de dégradé, d'ombre, de transparence ni d'animation
      (l'encre laisse des traînées et rafraîchit lentement) ; texte noir plus gros et plus gras ; la page tient sur l'écran. */
-  :root[data-liseuse]{ --bg1:#dff0ff; --bg2:#dff0ff; --bg3:#dff0ff; --halo1:#dff0ff; --halo2:#dff0ff;
+  :root[data-liseuse]{ --bg1:#fff; --bg2:#fff; --bg3:#fff; --halo1:#fff; --halo2:#fff;
     --ink:#14123a; --ink2:#2c2a60; --paper:#fff; --paper-ink:#000; --paper-ink2:#2a2a2a; --paper-line:#3a3160;
     --card:#fff; --card-bd:#3a3160; --hi:#ffd23f; --hi-ink:#000; --sh-sm:none; --sh:none; --sh-lg:none;
     --gold:#d65f00; --gold-d:#b34f00; --pur:#5a3fd6; --pur-d:#4a32b8; }
   :root[data-liseuse] .groupes button.on *,:root[data-liseuse] .deux button.on *{color:#000!important;}
-  :root[data-liseuse] .dots i{background:#c9c4e6;} :root[data-liseuse] .dots i.on{background:#5a3fd6;} :root[data-liseuse] .dots i.done{background:#8f84d6;}
-  :root[data-liseuse]{background:#dff0ff!important;}
+  :root[data-liseuse] .dots i{background:#fff;border:2px solid #3a3160;} :root[data-liseuse] .dots i.on,:root[data-liseuse] .dots i.done{background:#3a3160;}
+  :root[data-liseuse]{background:#fff!important;}
+  /* l'encre couleur trame les aplats (grain) : la couleur va dans les traits (bordures, titres, icônes), pas dans les grandes surfaces */
+  :root[data-liseuse] .btn.play{background:#fff!important;color:#0b6b45!important;border:4px solid #0b6b45!important;}
+  :root[data-liseuse] .btn.play.pause{background:#fff!important;color:#000!important;border-color:#000!important;}
+  :root[data-liseuse] .btn{background:#fff!important;color:#000!important;}
+  :root[data-liseuse] .back{background:#fff!important;}
   :root[data-liseuse] *,:root[data-liseuse] *::before,:root[data-liseuse] *::after{animation:none!important;transition:none!important;text-shadow:none!important;scroll-behavior:auto!important;}
   :root[data-liseuse] .stars,:root[data-liseuse] #soirVoile{display:none!important;}
   :root[data-liseuse] body{font-weight:700;}
@@ -283,7 +288,7 @@
   :root[data-liseuse] .card:active{transform:none;}
   :root[data-liseuse] .card .icon svg{filter:none;}
   :root[data-liseuse] .season,:root[data-liseuse] .vedette{background:#fff!important;border:2px solid #3a3160!important;box-shadow:none!important;}
-  :root[data-liseuse] .groupes button.on,:root[data-liseuse] .deux button.on,:root[data-liseuse] .catlang button.on{background:#ffd23f!important;border-color:#000!important;color:#000!important;}
+  :root[data-liseuse] .groupes button.on,:root[data-liseuse] .deux button.on,:root[data-liseuse] .catlang button.on{background:#fff!important;border:4px solid #d65f00!important;color:#000!important;}
   :root[data-liseuse] .catlang button{color:#000;border-color:#3a3160;}
   :root[data-liseuse] .book{box-shadow:none;border:2px solid #3a3160;border-radius:14px;padding:10px 10px 12px;}
   :root[data-liseuse] .frame{box-shadow:none;border:2px solid #3a3160;border-radius:10px;max-height:30vh;}
@@ -293,8 +298,9 @@
   :root[data-liseuse] .title{font-size:1.1rem;margin:0 0 4px;color:#000;}
   :root[data-liseuse] .catlang{margin-bottom:6px;}
   :root[data-liseuse] .ptext{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.45;font-weight:800;color:#000;padding:12px 4px 2px;min-height:0;cursor:pointer;user-select:none;-webkit-user-select:none;}
-  :root[data-liseuse] .word{border-radius:4px;}
-  :root[data-liseuse] .word.on{background:#ffd23f;color:#000;}
+  /* liseuse : on souligne la PHRASE en cours (l'encre ne suit pas un changement de mot toutes les 0,3 s) */
+  :root[data-liseuse] .word{border-radius:0;padding:0;}
+  :root[data-liseuse] .word.on{background:none;color:#000;text-decoration:underline;text-decoration-color:#d65f00;text-decoration-thickness:4px;text-underline-offset:6px;}
   :root[data-liseuse] .arrow{width:60px;height:60px;font-size:1.5rem;background:#fff;color:#000;}
   :root[data-liseuse] .arrow:disabled{opacity:.3;}
   :root[data-liseuse] .counter{color:#000;font-size:1.05rem;}
@@ -882,7 +888,7 @@ function renderScene(){
 function preloadNext(){ if(!book) return;
   if(book.id&&!book.rec){ const s=sceneOf(cur)+1; if(s<=book.sc[book.sc.length-1]){ const pf=new Image(); pf.src=`assets/scenes/${book.id}_${s}.jpg`; } }
   if(book.imgs){ const u=book.imgs[cur+1]; if(u){ const pf=new Image(); pf.src=u; } } }
-function renderWords(text){ wordSpans=[]; let html=''; const re=/(\s+)|(\S+)/g, el=$('ptext'); let m;
+function renderWords(text){ wordSpans=[]; hiPhrase=-1; let html=''; const re=/(\s+)|(\S+)/g, el=$('ptext'); let m;
   while((m=re.exec(text))){ if(m[1])html+=' '; else { wordSpans.push({raw:m[2]}); html+=`<span class="word" data-i="${wordSpans.length-1}">${esc(m[2])}</span>`; } }
   el.innerHTML='<div>'+html+'</div>'; wordSpans.forEach((w,i)=>w.el=el.querySelector('.word[data-i="'+i+'"]')); }
 function renderDots(){ const d=$('dots'), c=$('counter');
@@ -890,8 +896,12 @@ function renderDots(){ const d=$('dots'), c=$('counter');
   else { d.hidden=true; c.hidden=false; c.textContent=t('Page {k} / {n}',{k:cur+1,n:book.pages.length}); } }
 function renderPage(i){ cur=i; ended=false; renderScene(); renderWords(book.pages[i]); renderDots();
   $('prevBtn').disabled=cur<=0; $('nextBtn').disabled=cur>=book.pages.length-1; preloadNext(); }
-function clearHi(){ wordSpans.forEach(w=>w.el&&w.el.classList.remove('on')); }
-function setWord(i){ if(i>=0&&i<wordSpans.length&&wordSpans[i].el&&wordSpans[i].el.classList.contains('on')) return;
+function clearHi(){ wordSpans.forEach(w=>w.el&&w.el.classList.remove('on')); hiPhrase=-1; }
+let hiPhrase=-1;
+function phraseDe(i){ let a=i,b=i; const fin=k=>/[.!?…]["»”)]*$/.test(wordSpans[k].raw);
+  while(a>0&&!fin(a-1)) a--; while(b<wordSpans.length-1&&!fin(b)) b++; return [a,b]; }
+function setWord(i){ if(liseuse()&&i>=0&&i<wordSpans.length){ const [a,b]=phraseDe(i); if(a===hiPhrase) return;
+    wordSpans.forEach(w=>w.el&&w.el.classList.remove('on')); for(let k=a;k<=b;k++) wordSpans[k].el&&wordSpans[k].el.classList.add('on'); hiPhrase=a; return; } if(i>=0&&i<wordSpans.length&&wordSpans[i].el&&wordSpans[i].el.classList.contains('on')) return;
   clearHi(); if(i>=0&&i<wordSpans.length&&wordSpans[i].el) wordSpans[i].el.classList.add('on'); }
 /* changement de page : si l'illustration change aussi (nouveau tableau), on « tourne » */
 function turnTo(i,cb){ if(i<0||i>=book.pages.length){cb&&cb();return;}
