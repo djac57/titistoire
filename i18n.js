@@ -39,7 +39,7 @@ en: {
   /* lecteur */
   "← Autre histoire": "← Another story", "Plein écran": "Full screen", "Quitter le plein écran": "Leave full screen", "Partager": "Share", "Partager cette histoire": "Share this story",
   "Page précédente": "Previous page", "Page suivante": "Next page", "▶ Écouter": "▶ Listen", "❚❚ Pause": "❚❚ Pause", "↺ Début": "↺ Start again",
-  "Garder": "Keep", "La carte": "The map", "Fermer": "Close", "Réglages": "Settings", "lent": "slow", "vite": "fast", "voix": "voice",
+  "Garder": "Keep", "La carte": "The map", "Fermer": "Close", "Réglages": "Settings", "Texte : oui": "Text: on", "Texte : non": "Text: off", "Agrandir": "Enlarge", "Réduire": "Shrink", "lent": "slow", "vite": "fast", "voix": "voice",
   "Conteuse chaleureuse": "Warm storyteller", "Conteuse toute douce": "Gentle storyteller", "Conteur": "Storyteller (man)",
   "Page {k} / {n}": "Page {k} / {n}", "Fin": "The End", "Et si on en écoutait une autre ?": "Shall we listen to another one?", "Une belle histoire, rien que pour toi.": "A lovely story, just for you.",
   "La conteuse prépare la suite…": "The storyteller is getting the next part ready…", "La conteuse se prépare…": "The storyteller is getting ready…", "Voix non disponible pour le moment": "Voice not available for now", "La belle voix n'a pas pu être préparée : réessayez plus tard. Le texte peut déjà se lire.": "The storyteller's voice could not be prepared: please try again later. You can already read the text.",
@@ -141,7 +141,7 @@ ar: {
   /* lecteur */
   "← Autre histoire": "→ قصة أخرى", "Plein écran": "ملء الشاشة", "Quitter le plein écran": "الخروج من ملء الشاشة", "Partager": "مشاركة", "Partager cette histoire": "مشاركة هذه القصة",
   "Page précédente": "الصفحة السابقة", "Page suivante": "الصفحة التالية", "▶ Écouter": "▶ استمع", "❚❚ Pause": "❚❚ توقف", "↺ Début": "↺ من البداية",
-  "Garder": "احتفظ بها", "La carte": "الخريطة", "Fermer": "إغلاق", "Réglages": "الإعدادات", "lent": "ببطء", "vite": "بسرعة", "voix": "الصوت",
+  "Garder": "احتفظ بها", "La carte": "الخريطة", "Fermer": "إغلاق", "Réglages": "الإعدادات", "Texte : oui": "النص: نعم", "Texte : non": "النص: لا", "Agrandir": "تكبير", "Réduire": "تصغير", "lent": "ببطء", "vite": "بسرعة", "voix": "الصوت",
   "Conteuse chaleureuse": "راوية دافئة الصوت", "Conteuse toute douce": "راوية هادئة الصوت", "Conteur": "راو (صوت رجل)",
   "Page {k} / {n}": "صفحة {k} / {n}", "Fin": "النهاية", "Et si on en écoutait une autre ?": "ما رأيك أن نستمع إلى قصة أخرى؟", "Une belle histoire, rien que pour toi.": "قصة جميلة، لك أنت فقط.",
   "La conteuse prépare la suite…": "الراوية تحضر بقية القصة…", "La conteuse se prépare…": "الراوية تستعد…", "Voix non disponible pour le moment": "الصوت غير متوفر حاليا", "La belle voix n'a pas pu être préparée : réessayez plus tard. Le texte peut déjà se lire.": "تعذر تحضير صوت الراوية: حاولوا لاحقا. يمكنكم قراءة النص الآن.",

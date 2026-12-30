@@ -295,6 +295,18 @@
   /* image nette : pas de filtre ni de transformation (ils font rasteriser l'image en basse définition) */
   :root[data-liseuse] .frame img{filter:none!important;transform:none!important;will-change:auto;image-rendering:-webkit-optimize-contrast;}
   :root[data-liseuse] #pleinBtn{display:none!important;}
+  /* liseuse : texte affiché ou non, et « Agrandir » (plein écran sans l'API plein écran, qui plante le navigateur Bigme) */
+  .lisopt{display:none;} :root[data-liseuse] .lisopt{display:inline-block;font-size:.95rem;padding:8px 12px;}
+  :root[data-liseuse] .lisopt[aria-pressed="true"]{border:3px solid #000!important;}
+  :root[data-lis-sanstexte] .ptext{display:none!important;}
+  :root[data-liseuse][data-lis-sanstexte] .frame{max-height:68vh;}
+  :root[data-lis-grand] header,:root[data-lis-grand] .liseusebtn,:root[data-lis-grand] #s4 .title,:root[data-lis-grand] #s4 .catlang,:root[data-lis-grand] #partBtn,:root[data-lis-grand] #horsBtn{display:none!important;}
+  :root[data-lis-grand] body{padding-top:4px!important;} :root[data-lis-grand] .wrap{padding-left:4px!important;padding-right:4px!important;}
+  :root[data-lis-grand] #s4 .back{margin-bottom:4px;padding:6px 10px;}
+  :root[data-lis-grand] .book{border:none!important;padding:0!important;clear:both;}
+  :root[data-lis-grand] .frame{border:none!important;border-radius:0!important;max-height:50vh;width:50vh!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;justify-self:center;align-self:center;}
+  :root[data-lis-grand][data-lis-sanstexte] .frame{max-height:80vh;width:80vh!important;max-width:100%;}
+  :root[data-lis-grand] .ptext{padding-top:6px!important;}
   :root[data-liseuse] .title{font-size:1.1rem;margin:0 0 4px;color:#000;}
   :root[data-liseuse] .catlang{margin-bottom:6px;}
   :root[data-liseuse] .ptext{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.45;font-weight:800;color:#000;padding:12px 4px 2px;min-height:0;cursor:pointer;user-select:none;-webkit-user-select:none;}
@@ -447,6 +459,8 @@
     <button class="back" id="homeBtn2" data-t>← Autre histoire</button>
     <button class="back" id="pleinBtn" hidden style="float:right" aria-label="Plein écran" data-ta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-2px"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> <span id="pleinLab" data-t>Plein écran</span></button>
     <button class="back" id="partBtn" style="float:right;margin-right:8px" aria-label="Partager cette histoire" data-ta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-2px"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg> <span id="partLab" data-t>Partager</span></button>
+    <button class="back lisopt" id="lisGrandBtn" style="float:right;margin-right:8px" aria-pressed="false" data-t>⤢ Agrandir</button>
+    <button class="back lisopt" id="lisTexteBtn" style="float:right;margin-right:8px" aria-pressed="true" data-t>Texte : oui</button>
     <button class="back" id="horsBtn" hidden style="float:right;margin-right:8px" aria-label="Garder pour écouter sans réseau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-2px"><path id="horsIco" d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg> <span id="horsLab"></span></button>
     <div class="book">
       <h2 class="title" id="title"></h2>
@@ -602,6 +616,14 @@ function decor(){
   const b=$('modeBtn'); b.innerHTML=mode==='nuit'?ICON_SUN:ICON_MOON; b.title=t(mode==='nuit'?'Passer en mode jour':'Passer en mode nuit');
 }
 $('modeBtn').addEventListener('click',()=>{ try{localStorage.setItem('titi_mode',modeChoisi()==='nuit'?'jour':'nuit');}catch(e){} decor();  if(typeof pousserPrefs==='function') pousserPrefs(); });
+(function(){ const r=document.documentElement, lit=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}, ecrit=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  const maj=()=>{ const tx=lit('titi_lis_texte','1')==='1', gr=lit('titi_lis_grand','0')==='1';
+    if(tx) delete r.dataset.lisSanstexte; else r.dataset.lisSanstexte='1'; if(gr) r.dataset.lisGrand='1'; else delete r.dataset.lisGrand;
+    const bt=$('lisTexteBtn'), bg=$('lisGrandBtn'); bt.setAttribute('aria-pressed',tx?'true':'false'); bt.textContent=t(tx?'Texte : oui':'Texte : non');
+    bg.setAttribute('aria-pressed',gr?'true':'false'); bg.textContent=gr?'⤡ '+t('Réduire'):'⤢ '+t('Agrandir'); };
+  $('lisTexteBtn').addEventListener('click',()=>{ ecrit('titi_lis_texte',lit('titi_lis_texte','1')==='1'?'0':'1'); maj(); });
+  $('lisGrandBtn').addEventListener('click',()=>{ ecrit('titi_lis_grand',lit('titi_lis_grand','0')==='1'?'0':'1'); maj(); });
+  window.majLisOpts=maj; maj(); })();
 $('liseuseBtn').addEventListener('click',()=>{ try{localStorage.setItem('titi_liseuse',liseuse()?'0':'1');}catch(e){} appliquerLiseuse(); decor(); });
 decor();
 
