@@ -291,16 +291,16 @@
   :root[data-liseuse] .groupes button.on,:root[data-liseuse] .deux button.on,:root[data-liseuse] .catlang button.on{background:#fff!important;border:4px solid #d65f00!important;color:#000!important;}
   :root[data-liseuse] .catlang button{color:#000;border-color:#3a3160;}
   :root[data-liseuse] .book{box-shadow:none;border:2px solid #3a3160;border-radius:14px;padding:10px 10px 12px;}
-  :root[data-liseuse] .frame{box-shadow:none;border:2px solid #3a3160;border-radius:10px;max-height:30vh;}
+  :root[data-liseuse] .frame{box-shadow:none;border:2px solid #3a3160;border-radius:10px;max-height:42vh;}
   /* image nette : pas de filtre ni de transformation (ils font rasteriser l'image en basse définition) */
   :root[data-liseuse] .frame img{filter:none!important;transform:none!important;will-change:auto;image-rendering:-webkit-optimize-contrast;}
   :root[data-liseuse] #pleinBtn{display:none!important;}
   :root[data-liseuse] .title{font-size:1.1rem;margin:0 0 4px;color:#000;}
   :root[data-liseuse] .catlang{margin-bottom:6px;}
   :root[data-liseuse] .ptext{font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.45;font-weight:800;color:#000;padding:12px 4px 2px;min-height:0;cursor:pointer;user-select:none;-webkit-user-select:none;}
-  /* liseuse : on souligne la PHRASE en cours (l'encre ne suit pas un changement de mot toutes les 0,3 s) */
-  :root[data-liseuse] .word{border-radius:0;padding:0;}
-  :root[data-liseuse] .word.on{background:none;color:#000;text-decoration:underline;text-decoration-color:#d65f00;text-decoration-thickness:4px;text-underline-offset:6px;}
+  /* liseuse : surlignage MOT À MOT, comme sur le site (choix de l'utilisateur le 30/12 : le soulignement de la phrase entière ne lui plaisait pas) */
+  :root[data-liseuse] .word{border-radius:4px;}
+  :root[data-liseuse] .word.on{background:#ffd23f;color:#000;}
   :root[data-liseuse] .arrow{width:60px;height:60px;font-size:1.5rem;background:#fff;color:#000;}
   :root[data-liseuse] .arrow:disabled{opacity:.3;}
   :root[data-liseuse] .counter{color:#000;font-size:1.05rem;}
@@ -902,8 +902,7 @@ function clearHi(){ wordSpans.forEach(w=>w.el&&w.el.classList.remove('on')); hiP
 let hiPhrase=-1;
 function phraseDe(i){ let a=i,b=i; const fin=k=>/[.!?…]["»”)]*$/.test(wordSpans[k].raw);
   while(a>0&&!fin(a-1)) a--; while(b<wordSpans.length-1&&!fin(b)) b++; return [a,b]; }
-function setWord(i){ if(liseuse()&&i>=0&&i<wordSpans.length){ const [a,b]=phraseDe(i); if(a===hiPhrase) return;
-    wordSpans.forEach(w=>w.el&&w.el.classList.remove('on')); for(let k=a;k<=b;k++) wordSpans[k].el&&wordSpans[k].el.classList.add('on'); hiPhrase=a; return; } if(i>=0&&i<wordSpans.length&&wordSpans[i].el&&wordSpans[i].el.classList.contains('on')) return;
+function setWord(i){ if(i>=0&&i<wordSpans.length&&wordSpans[i].el&&wordSpans[i].el.classList.contains('on')) return;
   clearHi(); if(i>=0&&i<wordSpans.length&&wordSpans[i].el) wordSpans[i].el.classList.add('on'); }
 /* changement de page : si l'illustration change aussi (nouveau tableau), on « tourne » */
 function turnTo(i,cb){ if(i<0||i>=book.pages.length){cb&&cb();return;}
